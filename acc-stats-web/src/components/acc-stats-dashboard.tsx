@@ -61,6 +61,16 @@ type Player = {
   stumpings: number;
   run_outs: number;
   fielding_dismissals: number;
+  headline_stat: string;
+  best_bat_rank: number;
+  best_bowl_rank: number;
+  best_fld_rank: number;
+  bat_runs: number;
+  bat_average: number;
+  bat_strike_rate: number;
+  bowl_wickets: number;
+  bowl_average: number;
+  bowl_economy: number;
 };
 
 type SeasonRow = {
@@ -249,16 +259,46 @@ function PlayerDialog({ player, onClose }: { player: Player; onClose: () => void
     <section className="gd-dialog-inner">
       <header><h2 style={{fontSize:20}}>{player.player_name}</h2><button type="button" className="gd-icon-button" aria-label="Close" onClick={()=>ref.current?.close()}><X aria-hidden="true"/></button></header>
       <p style={{color:"var(--gd-muted)",fontSize:12,marginBottom:12}}>{player.acc_cumulative_id} · {player.teams_all.replaceAll("|", ", ")} · Seasons {player.season_list.replaceAll("|", ", ")}</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:4}}>
-        <RankBadge label="Batting" rank={player.batting_rank} />
-        <RankBadge label="Bowling" rank={player.bowling_rank} />
-        <RankBadge label="Fielding" rank={player.fielding_rank} />
+      <div style={{marginBottom:12,paddingBottom:8,borderBottom:"1px solid var(--gd-line)"}}>
+        <span style={{fontSize:13,color:"var(--gd-muted)",fontWeight:600,display:"block",marginBottom:4}}>{player.headline_stat || "No season rank"}</span>
       </div>
-      <p style={{fontSize:10,color:"var(--gd-muted)",marginBottom:12}}>* Ranks: most runs, most wickets, most catches.</p>
-      <div className="gd-work-facts" style={{gridTemplateColumns:"repeat(4,minmax(0,1fr))"}}>
-        {[["Matches",player.matches_played],["Runs",player.runs],["HS",player.highest_score],["Avg",fmt2(player.batting_average)],["SR",fmt2(player.batting_strike_rate)],["4s/6s",`${player.fours}/${player.sixes}`],["Wickets",player.wickets],["Best",player.best_bowling||"-"],["Econ",fmt2(player.economy)],["Bowl Avg",player.wickets?fmt2(player.bowling_average):"-"],["Overs",player.overs_bowled],["Fielding",`${player.fielding_dismissals} (Ct ${player.catches}/St ${player.stumpings}/RO ${player.run_outs})`]].map(([l,v])=>(
-          <div key={String(l)}><dt>{l}</dt><dd>{String(v)}</dd></div>
-        ))}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10,marginBottom:8}}>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Runs</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.bat_runs}</dd>
+        </div>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Batting Avg</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{fmt2(player.bat_average)}</dd>
+        </div>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Strike Rate</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{fmt2(player.bat_strike_rate)}</dd>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10,marginBottom:8}}>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Wickets</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.bowl_wickets}</dd>
+        </div>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Bowling Avg</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.wickets>0?fmt2(player.bowl_average):"-"}</dd>
+        </div>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Economy</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.wickets>0?fmt2(player.bowl_economy):"-"}</dd>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10,marginTop:8}}>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Matches</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.matches_played}</dd>
+        </div>
+        <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+          <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Fielding</dt>
+          <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.catches + player.stumpings + player.run_outs} (Ct {player.catches}/St {player.stumpings}/RO {player.run_outs})</dd>
+        </div>
       </div>
     </section>
   </dialog>;
