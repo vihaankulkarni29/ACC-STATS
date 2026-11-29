@@ -574,6 +574,25 @@ export default function AccStatsDashboard() {
   const current = views.find(v=>v.id===view)!;
   const battingSR = totals.balls ? (totals.runs/totals.balls)*100 : 0;
   const bowlEcon = totals.ballsBowled ? (totals.runsConceded/(totals.ballsBowled/6)) : 0;
+  const batAvg = totals.inns ? (totals.runs/totals.inns) : 0;
+  const bowlAvg = totals.wickets ? (totals.runsConceded/totals.wickets) : 0;
+  const econRate = totals.ballsBowled ? (totals.runsConceded/(totals.ballsBowled/6)) : 0;
+    // Headline line: standout player based on stats
+  const headlineLine = (() => {
+    const topBat = [...filtered].sort((a,b)=>b.runs-a.runs)[0];
+    const topWkt = [...filtered].filter(p=>p.wickets>0).sort((a,b)=>b.wickets-a.wickets)[0];
+    if (topBat && topWkt) {
+      if (topBat.runs >= topWkt.wickets * 20) {
+        const extra = topBat.bowl_wickets > 0 ? '+'+topBat.bowl_wickets+' wickets' : 'batting only';
+        return topBat.player_name+' was the top run-scorer with '+topBat.runs+' runs ('+extra+')';
+      }
+      return topWkt.player_name+' was the top wicket-taker with '+topWkt.wickets+' wickets ('+topWkt.runs+' runs)';
+    }
+    if (topBat) return topBat.player_name+' led with '+topBat.runs+' runs';
+    return '';
+  })();
+
+
 
   return <div className="gd-app" data-theme={theme} ref={root} style={{ "--gd-panel-frost":"14px" } as CSSProperties}>
     <style>{dashboardStyles}</style>
@@ -611,13 +630,15 @@ export default function AccStatsDashboard() {
             </div>}
             <div className="gd-content" ref={content} key={view}>
               {view==="overview" && <div className="gd-analytics">
-                <div className="gd-metric-grid">
-                  <Metric title="Players" icon={<Users/>} value={totals.players} detail={scoped ? "in current scope" : "unique cumulative"} tone="teal" />
-                  <Metric title="Matches" icon={<BarChart3/>} value={totals.matches} detail={scoped ? "in current scope" : "all S5–S8"} />
+                <div className="gd-metric-grid" style={{gridTemplateColumns:"repeat(6,minmax(0,1fr))"}}>
                   <Metric title="Runs" icon={<Trophy/>} value={totals.runs} detail={`${fmt(totals.fours)} 4s · ${fmt(totals.sixes)} 6s`} />
                   <Metric title="Wickets" icon={<Target/>} value={totals.wickets} detail={`econ ${fmt2(bowlEcon)}`} />
                   <Metric title="Bat SR" icon={<Flame/>} value={battingSR} format={fmt2} detail={`${fmt(totals.inns)} inns`} />
+                  <Metric title="Bat Avg" icon={<BarChart3/>} value={batAvg} format={fmt2} />
+                  <Metric title="Bowl Avg" icon={<Target/>} value={bowlAvg} format={fmt2} />
+                  <Metric title="Economy" icon={<Flame/>} value={econRate} format={fmt2} />
                 </div>
+                <div style={{marginTop:10,paddingTop:10,borderTop:"1px solid var(--gd-line)",fontSize:12,color:"var(--gd-muted)",textAlign:"center"}}>{headlineLine}</div>
                 <div className="gd-analytics-grid">
                   <Panel title="Season totals" subtitle={scoped ? "Runs/wickets for current filters" : "Runs and wickets by season (all matches)"}>
                     <div style={{display:"grid",gap:10}}>
