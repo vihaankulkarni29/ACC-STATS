@@ -627,7 +627,7 @@ export default function AccStatsDashboard() {
   const batAvg = totals.inns ? (totals.runs/totals.inns) : 0;
   const bowlAvg = totals.wickets ? (totals.runsConceded/totals.wickets) : 0;
   const econRate = totals.ballsBowled ? (totals.runsConceded/(totals.ballsBowled/6)) : 0;
-    // Headline line: player's best season rank
+    // Headline line: player's best season rank, with fallback to headline_stat
   const headlineLine = (() => {
     const bestBat = [...filtered].filter(p=>p.best_bat_rank != null && p.best_bat_rank > 0).sort((a,b)=>(a.best_bat_rank||0)-(b.best_bat_rank||0))[0];
     const bestWkt = [...filtered].filter(p=>p.best_bowl_rank != null && p.best_bowl_rank > 0).sort((a,b)=>(a.best_bowl_rank||0)-(b.best_bowl_rank||0))[0];
@@ -639,6 +639,10 @@ export default function AccStatsDashboard() {
     }
     if (bestBat) return bestBat.player_name+' was #'+bestBat.best_bat_rank+' batter in S'+bestBat.best_bat_season+' ('+bestBat.best_bat_runs+' runs)';
     if (bestWkt) return bestWkt.player_name+' was #'+bestWkt.best_bowl_rank+' bowler in S'+bestWkt.best_bowl_season+' ('+bestWkt.best_bowl_wickets+' wickets)';
+    // Fallback: use any player's headline_stat from filtered list
+    const withHeadline = [...filtered].filter(p=>p.headline_stat && p.headline_stat !== 'No stats recorded' && p.headline_stat !== 'Debutant')[0];
+    if (withHeadline) return withHeadline.headline_stat;
+    if (filtered.length > 0) return filtered[0].headline_stat || '';
     return '';
   })();
 
