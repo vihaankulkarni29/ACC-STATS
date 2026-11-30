@@ -62,15 +62,29 @@ type Player = {
   run_outs: number;
   fielding_dismissals: number;
   headline_stat: string;
-  best_bat_rank: number;
-  best_bowl_rank: number;
-  best_fld_rank: number;
   bat_runs: number;
   bat_average: number;
   bat_strike_rate: number;
   bowl_wickets: number;
   bowl_average: number;
   bowl_economy: number;
+  // Best season data
+  best_bat_season: number|null;
+  best_bat_runs: number;
+  best_bat_avg: number;
+  best_bat_sr: number;
+  best_bat_rank: number|null;
+  best_bowl_season: number|null;
+  best_bowl_wickets: number;
+  best_bowl_avg: number;
+  best_bowl_econ: number;
+  best_bowl_rank: number|null;
+  best_fld_season: number|null;
+  best_fld_dismissals: number;
+  best_fld_catches: number;
+  best_fld_stumpings: number;
+  best_fld_run_outs: number;
+  best_fld_rank: number|null;
 };
 
 type SeasonRow = {
@@ -300,8 +314,33 @@ function PlayerDialog({ player, onClose }: { player: Player; onClose: () => void
           <dd style={{fontSize:16,fontWeight:700,margin:0}}>{player.catches + player.stumpings + player.run_outs} (Ct {player.catches}/St {player.stumpings}/RO {player.run_outs})</dd>
         </div>
       </div>
-    </section>
-  </dialog>;
+      <div style={{marginTop:12,paddingTop:10,borderTop:"1px solid var(--gd-line)"}}>
+        <h3 style={{fontSize:13,margin:0,marginBottom:8,color:"var(--gd-ink)"}}>Best Season Performance</h3>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10}}>
+          {player.best_bat_season && (
+            <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+              <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Best Batting S{player.best_bat_season}</dt>
+              <dd style={{fontSize:14,fontWeight:700,margin:0}}>{player.best_bat_runs} runs</dd>
+              <div style={{fontSize:11,color:"var(--gd-muted)"}}>Avg {fmt2(player.best_bat_avg)} · SR {fmt2(player.best_bat_sr)}{player.best_bat_rank ? ` · #${player.best_bat_rank} in season` : ''}</div>
+            </div>
+          )}
+          {player.best_bowl_season && (
+            <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+              <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Best Bowling S{player.best_bowl_season}</dt>
+              <dd style={{fontSize:14,fontWeight:700,margin:0}}>{player.best_bowl_wickets} wickets</dd>
+              <div style={{fontSize:11,color:"var(--gd-muted)"}}>Avg {player.best_bowl_wickets>0?fmt2(player.best_bowl_avg):'-'} · Econ {fmt2(player.best_bowl_econ)}{player.best_bowl_rank ? ` · #${player.best_bowl_rank} in season` : ''}</div>
+            </div>
+          )}
+          {player.best_fld_season && (
+            <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
+              <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Best Fielding S{player.best_fld_season}</dt>
+              <dd style={{fontSize:14,fontWeight:700,margin:0}}>{player.best_fld_dismissals} dismissals</dd>
+              <div style={{fontSize:11,color:"var(--gd-muted)"}}>Ct {player.best_fld_catches}/St {player.best_fld_stumpings}/RO {player.best_fld_run_outs}{player.best_fld_rank ? ` · #${player.best_fld_rank} in season` : ''}</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>  </dialog>;
 }
 
 function Dock({ active, select }: { active: View; select: (v:View)=>void }) {
@@ -640,15 +679,37 @@ export default function AccStatsDashboard() {
                 </div>
                 <div style={{marginTop:10,paddingTop:10,borderTop:"1px solid var(--gd-line)",fontSize:12,color:"var(--gd-muted)",textAlign:"center"}}>{headlineLine}</div>
                 <div className="gd-analytics-grid">
-                  <Panel title="Season totals" subtitle={scoped ? "Runs/wickets for current filters" : "Runs and wickets by season (all matches)"}>
-                    <div style={{display:"grid",gap:10}}>
-                      {seasonBars.map(s=>{ const maxR=Math.max(1,...seasonBars.map(x=>x.runs)); const maxW=Math.max(1,...seasonBars.map(x=>x.wickets)); return <div key={s.label} style={{display:"grid",gridTemplateColumns:"44px 1fr 1fr",gap:10,alignItems:"center"}}>
-                        <strong style={{fontSize:12}}>{s.label}</strong>
-                        <div><div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--gd-muted)"}}><span>Runs</span><span>{fmt(s.runs)}</span></div><div className="gd-mix-track" style={{height:7,marginTop:4}}><i className="gd-fill" data-tone="teal" style={{width:`${s.runs/maxR*100}%`}} /></div></div>
-                        <div><div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--gd-muted)"}}><span>Wickets</span><span>{fmt(s.wickets)}</span></div><div className="gd-mix-track" style={{height:7,marginTop:4}}><i className="gd-fill" data-tone="coral" style={{width:`${s.wickets/maxW*100}%`}} /></div></div>
-                      </div>; })}
-                    </div>
-                  </Panel>
+                  {query.trim() === '' && (
+                    <Panel title="Season totals" subtitle={scoped ? "Runs/wickets for current filters" : "Runs and wickets by season (all matches)"}>
+                      <div style={{display:"grid",gap:10}}>
+                        {seasonBars.map((s)=>{
+                          const maxR=Math.max(1,...seasonBars.map(x=>x.runs));
+                          const maxW=Math.max(1,...seasonBars.map(x=>x.wickets));
+                          return (
+                            <div key={s.label} style={{display:"grid",gridTemplateColumns:"44px 1fr 1fr",gap:10,alignItems:"center"}}>
+                              <strong style={{fontSize:12}}>{s.label}</strong>
+                              <div>
+                                <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--gd-muted)"}}>
+                                  <span>Runs</span><span>{fmt(s.runs)}</span>
+                                </div>
+                                <div className="gd-mix-track" style={{height:7,marginTop:4}}>
+                                  <i className="gd-fill" data-tone="teal" style={{width:`${s.runs/maxR*100}%`}} />
+                                </div>
+                              </div>
+                              <div>
+                                <div style={{display:"flex",justifyContent:"space-between",fontSize:10,color:"var(--gd-muted)"}}>
+                                  <span>Wickets</span><span>{fmt(s.wickets)}</span>
+                                </div>
+                                <div className="gd-mix-track" style={{height:7,marginTop:4}}>
+                                  <i className="gd-fill" data-tone="coral" style={{width:`${s.wickets/maxW*100}%`}} />
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </Panel>
+                  )}
                   <Panel title="Top run scorers" subtitle={scoped ? "Current filter scope" : "Cumulative S5–S8"}>
                     <BarList items={topRun} valueKey="runs" tone="teal" />
                   </Panel>
@@ -659,9 +720,7 @@ export default function AccStatsDashboard() {
                     <BarList items={topWkt.slice(4,8)} valueKey="wickets" tone="coral" />
                   </div>
                 </Panel>
-              </div>}
-
-              {view==="batting" && <div className="gd-analytics">
+              </div>}              {view==="batting" && <div className="gd-analytics">
                 <div className="gd-metric-grid">
                   <Metric title="Runs" icon={<Trophy/>} value={totals.runs} tone="teal" />
                   <Metric title="Avg SR" icon={<Flame/>} value={battingSR} format={fmt2} />
