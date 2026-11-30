@@ -1,96 +1,91 @@
 ﻿player_name,cricheroes_player_id,seasons_played,matches_played,headline_stat,best_bat_rank,best_bowl_rank,best_fld_rank,bat_runs,bat_average,bat_strike_rate,bowl_wickets,bowl_average,bowl_economy,fielding_dismissals
-Mihir Bhandari,NEW-MIHIRBHANDARI,3,15,#1 Batting S5,1,8,1,322,35.78,137.61,6,25.5,10.2,3
-Pradyot Tarde,326824,3,15,#1 Batting S7,1,8,26,330,41.25,206.25,5,26.4,9.0,0
-Prateek Pusalkar,11608054,4,20,#1 Batting S6,1,2,20,546,42.0,194.31,7,24.43,8.55,0
-Rishi Mehra,326737,1,6,#1 Batting S5,1,18,24,165,55.0,143.48,1,42.0,7.0,0
-Pratik Rane,326777,4,25,#1 Bowling S8,2,1,21,455,30.33,152.68,15,14.2,8.58,0
-Sumedh Amberkar,326707,4,17,#2 Batting S6,2,36,33,395,39.5,165.27,0,0.0,8.35,0
-Idhaant Kulkarni,36225957,1,7,#3 Batting S7,3,34,19,128,18.29,200.0,0,0.0,4.43,0
-Karan Jadeja,27113275,1,4,#3 Batting S6,3,31,19,93,23.25,265.71,0,0.0,3.75,0
-Prasanna Kaka,1524493,3,15,#3 Batting S8,3,30,19,292,26.55,163.13,0,0.0,6.0,0
-Suryaveer Sharma,326778,4,24,#3 Batting S5,3,8,35,398,56.86,163.11,4,39.75,7.95,0
+Prateek Pusalkar,11608054,4,20,#1 Batting S6,1,2,20,546,42.0,194.31,7,24.43,8.55,19
+Pratik Rane,326777,4,25,#1 Bowling S8,2,1,21,455,30.33,152.68,15,14.2,8.58,15
+Suryaveer Sharma,326778,4,24,#3 Batting S5,3,8,35,398,56.86,163.11,4,39.75,7.95,7
+Sumedh Amberkar,326707,4,17,#2 Batting S6,2,36,33,395,39.5,165.27,0,0.0,8.35,12
+Pradyot Tarde,326824,3,15,#1 Batting S7,1,8,26,330,41.25,206.25,5,26.4,9.0,10
+Prasanna Shanbhag,1524493,3,15,#3 Batting S8,3,30,19,292,26.55,163.13,0,0.0,6.0,2
 Vihaan Kulkarni,27112668,3,14,#4 Batting S8,4,14,46,251,62.75,160.9,4,35.75,10.21,0
-Atharva EXTC,23093208,3,15,#3 Bowling S8,6,3,8,202,33.67,177.19,7,17.14,8.47,0
+Rishi Mehra,326737|27112383,2,10,Rishi Mehra scored 221 runs in 10 matches,,,,221,36.83,145.39,3,26.0,7.8,2
+Atharva EXTC,23093208,3,15,#3 Bowling S8,6,3,8,202,33.67,177.19,7,17.14,8.47,4
+Rahul Sawant,9492711,4,22,#6 Batting S7,6,7,22,190,14.62,129.25,5,42.8,12.23,2
+Idhaant Kulkarni,36225957|27103875,3,15,Idhaant Kulkarni scored 188 runs in 15 matches,,,,188,13.43,163.48,3,25.0,5.0,3
+Devang Shah,17861362,4,21,#6 Bowling S8,7,6,9,187,14.38,131.69,5,18.6,10.33,7
+Tanmay Padwal,17865770,4,16,#5 Bowling S5,13,5,36,176,19.56,132.33,3,37.33,8.3,7
+Mayur Dhikale,25076488,2,11,#7 Batting S7,7,51,24,166,16.6,162.75,0,0.0,0.0,1
+Sanil Pose,36225955|1524535,4,20,Sanil Pose scored 161 runs in 20 matches,,,,161,17.89,136.44,7,23.29,9.06,4
+Sanika Pusalkar,17886195,4,21,#6 Batting S6,6,11,26,159,7.57,116.06,2,38.0,3.8,1
+Gulab Suthar,108999,4,16,#7 Batting S5,7,17,12,154,15.4,126.23,2,66.5,9.5,7
+Mustan Ginwala,326835,3,12,#11 Bowling S7,12,11,23,134,14.89,138.14,2,48.0,8.23,9
 Nirmal Deshpande,17860498,4,18,#6 Batting S5,6,8,17,126,12.6,134.04,4,34.0,9.07,0
-Rahul Sawant,9492711,4,22,#6 Batting S7,6,7,22,190,14.62,129.25,5,42.8,12.23,0
-Sanika Pusalkar,17886195,4,21,#6 Batting S6,6,11,26,159,7.57,116.06,2,38.0,3.8,0
-Devang Shah,17861362,4,21,#6 Bowling S8,7,6,9,187,14.38,131.69,5,18.6,10.33,0
-Gulab Suthar,108999,4,16,#7 Batting S5,7,17,12,154,15.4,126.23,2,66.5,9.5,0
-Mayur Dhikale,25076488,2,11,#7 Batting S7,7,51,24,166,16.6,162.75,0,0.0,0.0,0
-Atul Amode,326811,3,17,#1 Bowling S7,9,1,7,117,13.0,120.62,10,14.1,8.29,0
-Gauri Kale,27101535,3,16,#9 Batting S6,9,29,12,82,5.12,100.0,1,81.0,5.06,0
-Shubham Pose,326787,3,13,#9 Batting S5,9,13,30,65,8.12,116.07,2,42.5,9.44,0
-Vijay Kumar,6179414,1,4,#9 Batting S8,9,52,59,79,19.75,192.68,0,0.0,15.0,0
-Rishi Mehra,27112383,1,4,#10 Batting S6,10,16,32,56,18.67,151.35,2,18.0,9.0,0
-Shreya Dakre,17894851,1,7,#10 Batting S5,10,27,29,48,6.86,102.13,0,0.0,5.29,0
-Sanil Pose,1524535,2,9,#10 Bowling S5,11,10,27,55,9.17,114.58,2,32.0,9.14,0
-Sanil Pose,36225955,2,11,#3 Bowling S7,11,3,38,106,35.33,151.43,5,19.8,9.0,0
-Siddhant Kumbhar,20657064,1,6,#11 Batting S8,11,46,46,68,17.0,144.68,0,0.0,11.0,0
-Vineet Nair,326825,3,13,#11 Batting S6,11,11,48,107,21.4,118.89,2,25.0,10.34,0
-Gauri Kale,333687,1,6,#10 Fielding S5,12,28,10,44,7.33,95.65,0,0.0,5.33,0
-Mustan Ginwala,326835,3,12,#11 Bowling S7,12,11,23,134,14.89,138.14,2,48.0,8.23,0
-Sumit Sharma,17865772,4,18,#12 Batting S6,12,12,34,77,77.0,120.31,3,53.67,10.73,0
-Abhishek Jadhav,17860037,3,12,#1 Fielding S5,13,30,1,125,13.89,137.36,1,43.0,10.75,0
-Sushrut Kenkre,27112260,2,10,#13 Batting S7,13,19,47,114,22.8,135.71,1,51.0,8.5,0
-Tanmay Padwal,17865770,4,16,#5 Bowling S5,13,5,36,176,19.56,132.33,3,37.33,8.3,0
-Amey Mainak,17838991,4,16,#4 Fielding S7,14,21,4,112,8.62,119.15,1,49.0,14.7,0
-Manvendra Jagwan,2233058,3,16,#5 Bowling S8,15,5,21,93,23.25,175.47,6,26.33,11.29,0
-Athilesh Shukla,17865999,3,16,#6 Fielding S5,16,10,6,72,18.0,126.32,4,29.0,8.29,0
-Akshay Sharma,17825578,4,25,#3 Bowling S6,17,3,3,111,8.54,123.33,8,22.12,7.27,0
-Yash Mehra,361476,1,4,#17 Batting S6,17,34,49,35,8.75,102.94,0,0.0,8.29,0
-Bhuvanesh Parab,326725,4,18,#8 Fielding S5,18,9,8,102,10.2,147.83,4,53.0,12.47,0
-AMOGH KASBEKAR,46456362,1,7,#1 Fielding S8,19,54,1,44,8.8,93.62,0,0.0,21.0,0
-Pranali,326728,3,14,#18 Fielding S5,20,22,18,72,5.14,85.71,1,54.0,6.75,0
-Vihaansh Suthar,36226874,2,8,#20 Batting S7,20,35,54,72,9.0,156.52,0,0.0,6.75,0
-Idhaant Kulkarni,27103875,2,8,#6 Bowling S6,21,6,15,60,8.57,117.65,3,14.67,5.5,0
-Vedant Pose,17866173,3,15,#3 Bowling S5,21,3,38,80,8.89,148.15,8,12.5,8.57,0
-Yashree Kulkarni,36178895,2,10,#21 Batting S8,21,35,56,55,5.5,114.58,0,0.0,6.33,0
+Gauri Kale,27101535|333687,4,22,Gauri Kale scored 126 runs in 22 matches,,,,126,5.73,98.44,1,113.0,5.14,1
+Abhishek Jadhav,17860037,3,12,#1 Fielding S5,13,30,1,125,13.89,137.36,1,43.0,10.75,2
+Karan Jadeja,26690169|27113275|46071505,3,14,Karan Jadeja scored 120 runs in 14 matches,,,,120,15.0,210.53,1,117.0,8.36,1
+Atul Amode,326811,3,17,#1 Bowling S7,9,1,7,117,13.0,120.62,10,14.1,8.29,6
+Sushrut Kenkre,27112260,2,10,#13 Batting S7,13,19,47,114,22.8,135.71,1,51.0,8.5,2
+Amey Mainak,17838991,4,16,#4 Fielding S7,14,21,4,112,8.62,119.15,1,49.0,14.7,2
+Akshay Sharma,17825578,4,25,#3 Bowling S6,17,3,3,111,8.54,123.33,8,22.12,7.27,4
+Hersh Lilaramani,NEW-HERSHLILARAMANI,3,13,Hersh Lilaramani scored 107 runs in 13 matches,,,,107,21.4,118.89,2,25.0,10.34,2
+Vineet Nair,326825,3,13,#11 Batting S6,11,11,48,107,21.4,118.89,2,25.0,10.34,2
+Bhuvanesh Parab,326725,4,18,#8 Fielding S5,18,9,8,102,10.2,147.83,4,53.0,12.47,4
+Vedant Pose,17866173|27113179,4,19,Vedant Pose took 8 wickets in 19 matches,,,,95,9.5,141.79,8,17.12,9.34,2
+Manvendra Jagwan,2233058,3,16,#5 Bowling S8,15,5,21,93,23.25,175.47,6,26.33,11.29,6
+Kshitiz Sharma Katoo,NEW-KSHITIZ,0,8,Kshitiz Sharma Katoo scored 90 runs in 8 matches,,,,90,15.0,75.0,1,60.0,5.0,0
 Ruchi Sharma,17825550,4,21,#22 Batting S7,22,23,25,90,4.5,82.57,1,60.0,7.5,0
-Abhishek Prabhat,326756,4,23,#1 Bowling S6,23,1,1,39,13.0,144.44,8,30.62,10.65,0
-Shankar Paswan,36226973,2,8,#23 Batting S7,23,23,39,29,29.0,100.0,1,68.0,11.33,0
-Anand Taggarsi,36226901,1,5,#5 Fielding S7,24,45,5,28,14.0,121.74,0,0.0,8.0,0
-Minakshi Suthar,326790,4,16,#15 Fielding S5,24,21,15,40,2.67,59.7,1,73.0,5.62,0
-Nilam Sawant,27101098,1,4,#12 Bowling S6,24,12,24,21,5.25,67.74,2,11.0,5.5,0
+Vihaansh Suthar,36226874|27112840,3,13,Vihaansh Suthar scored 86 runs in 13 matches,,,,86,6.62,124.64,0,0.0,6.75,0
+Shreya Dakre,1524240|17894851,3,17,Shreya Dakre scored 80 runs in 17 matches,,,,80,4.71,94.12,0,0.0,5.94,0
+Vijay Kumar,6179414,1,4,#9 Batting S8,9,52,59,79,19.75,192.68,0,0.0,15.0,0
+Sumit Sharma,17865772,4,18,#12 Batting S6,12,12,34,77,77.0,120.31,3,53.67,10.73,2
+Yashree Kulkarni,36178895|1524242,3,14,Yashree Kulkarni scored 75 runs in 14 matches,,,,75,5.77,107.14,0,0.0,6.38,1
+Athilesh Shukla,17865999,3,16,#6 Fielding S5,16,10,6,72,18.0,126.32,4,29.0,8.29,2
+Pranali Pose,326728,3,14,#18 Fielding S5,20,22,18,72,5.14,85.71,1,54.0,6.75,1
+Siddhant Kumbhar,20657064,1,6,#11 Batting S8,11,46,46,68,17.0,144.68,0,0.0,11.0,3
+Advay Kamat,27112667|46467247|36225691|17891154,4,20,Advay Kamat scored 68 runs in 20 matches,,,,68,3.4,68.0,1,66.0,6.0,0
+Shubham Pose,326787,3,13,#9 Batting S5,9,13,30,65,8.12,116.07,2,42.5,9.44,4
+Gautam Prabhudesai,326764,4,19,#5 Bowling S7,30,5,11,55,11.0,122.22,9,24.44,12.0,7
+AMOGH KASBEKAR,46456362,1,7,#1 Fielding S8,19,54,1,44,8.8,93.62,0,0.0,21.0,0
 Devvrat Sharma,36225183,2,8,#15 Fielding S7,26,30,15,42,5.25,102.44,0,0.0,4.75,0
-Yashree Kulkarni,1524242,1,4,#26 Batting S5,26,32,39,20,6.67,90.91,0,0.0,6.5,0
-Advay Kamat,46467247,1,4,#5 Fielding S8,27,56,5,25,6.25,108.7,0,0.0,0.0,0
-Vedant Pose,27113179,1,4,#27 Batting S6,27,41,45,15,15.0,115.38,0,0.0,12.33,0
-Arun Kale,326721,3,14,#7 Bowling S7,28,7,7,29,7.25,100.0,4,33.5,12.37,0
+Minakshi Suthar,326790,4,16,#15 Fielding S5,24,21,15,40,2.67,59.7,1,73.0,5.62,0
+Abhishek Prabhat,326756,4,23,#1 Bowling S6,23,1,1,39,13.0,144.44,8,30.62,10.65,0
+Siddharth Kangle,157967,4,18,#1 Bowling S5,30,1,31,38,9.5,95.0,7,21.71,8.94,5
 Jaee Patil Jabulee,326773,4,21,#14 Fielding S5,28,29,14,37,1.76,61.67,0,0.0,6.47,0
+Shankar Paswan,36226973|17894705,3,12,Shankar Paswan took 3 wickets in 12 matches,,,,36,36.0,100.0,3,33.67,10.1,0
+Yash Mehra,361476,1,4,#17 Batting S6,17,34,49,35,8.75,102.94,0,0.0,8.29,0
 Mohana Ramakrishnan,326714,3,17,#16 Fielding S5,28,24,16,33,2.06,48.53,0,0.0,3.25,0
-Advay,17891154,1,6,#3 Fielding S5,29,26,3,20,3.33,48.78,0,0.0,4.83,0
-Vihaansh Suthar,27112840,1,5,#29 Batting S6,29,48,47,14,2.8,60.87,0,0.0,0.0,0
-Gautam Prabhudesai,326764,4,19,#5 Bowling S7,30,5,11,55,11.0,122.22,9,24.44,12.0,0
-Sid Kangle,157967,4,18,#1 Bowling S5,30,1,31,38,9.5,95.0,7,21.71,8.94,0
-Vasant Mhapankar,326823,3,12,#13 Bowling S5,31,13,37,13,4.33,130.0,3,44.0,11.0,0
-Advay Kamat,36225691,1,4,#2 Fielding S7,32,31,2,16,4.0,76.19,0,0.0,4.0,0
-Shankar Paswan,17894705,1,4,#9 Bowling S5,33,9,28,7,0.0,100.0,2,16.5,8.25,0
-Archana Kale,36226922,1,6,#6 Fielding S7,34,46,6,15,3.0,60.0,0,0.0,8.0,0
-Bhargavi Shukla,46458929,1,5,#12 Fielding S8,34,33,12,19,3.8,73.08,0,0.0,5.8,0
-Irvinder Singh,17825554,2,8,#13 Fielding S5,34,14,13,5,2.5,71.43,3,25.67,9.62,0
-Shauryan,46462568,1,7,#35 Batting S8,35,40,42,19,2.71,54.29,0,0.0,7.86,0
-Suhas Chindarkar,17841895,1,4,#14 Bowling S5,35,14,32,3,3.0,37.5,1,31.0,7.75,0
-Shreya Dakre,1524240,2,10,#36 Batting S7,36,38,41,32,3.2,84.21,0,0.0,6.4,0
-Rekha Shanbag,333702,2,9,#31 Fielding S6,37,33,31,17,2.43,58.62,0,0.0,8.0,0
-Archana Kale,27112286,1,4,#6 Fielding S6,38,13,6,9,3.0,60.0,2,14.0,5.6,0
-KARAN JADEJA,46071505,1,4,#21 Fielding S8,38,42,21,17,8.5,121.43,0,0.0,8.25,0
-Advay Kamat,27112667,1,6,#3 Fielding S6,39,24,3,7,1.17,46.67,1,29.0,9.67,0
-Rishabh Shukla,17865996,1,4,#6 Bowling S5,39,6,23,0,0.0,0.0,2,12.5,6.25,0
-Shauryan Sawant,27105641,1,4,#10 Bowling S6,40,10,36,6,1.5,50.0,2,5.5,5.5,0
-Vidya Nair,36178884,2,10,#29 Bowling S8,40,29,52,14,1.56,50.0,0,0.0,3.9,0
-Jit Malandkar,15637483,1,6,#5 Bowling S6,41,5,18,5,0.0,125.0,4,13.5,9.0,0
+Arun Kale,326721,3,14,#7 Bowling S7,28,7,7,29,7.25,100.0,4,33.5,12.37,2
+Archana Kale,36226922|27112286|46458855,3,14,Archana Kale took 3 wickets in 14 matches,,,,29,2.42,54.72,3,40.67,7.79,0
+Anand Taggarsi,36226901,1,5,#5 Fielding S7,24,45,5,28,14.0,121.74,0,0.0,8.0,1
+Shauryan Sawant,27105641|36225459|46462568,3,15,Shauryan Sawant took 3 wickets in 15 matches,,,,26,2.0,52.0,3,26.67,6.15,0
 Vidhisha Nair,36178886,2,8,#29 Bowling S7,42,29,51,22,2.75,57.89,0,0.0,5.14,0
-Arya Shukla,36226903,1,5,#8 Fielding S7,43,28,8,11,2.2,55.0,0,0.0,3.0,0
-Aarya Shukla,46445005,1,6,#2 Fielding S8,44,31,2,10,2.0,55.56,0,0.0,5.0,0
-Karan Jadeja,26690169,1,6,#21 Fielding S7,44,24,21,10,5.0,125.0,1,69.0,11.5,0
-Astha Shukla,36226975,1,4,#9 Fielding S7,46,36,9,8,2.67,42.11,0,0.0,4.75,0
-Suhas Chindarkar,326810,2,11,#4 Bowling S6,46,4,39,4,0.0,80.0,6,12.17,7.3,0
+Nilam Sawant,27101098,1,4,#12 Bowling S6,24,12,24,21,5.25,67.74,2,11.0,5.5,0
+Arya Shukla,36226903|46445005,2,11,Arya Shukla scored 21 runs in 11 matches,,,,21,2.1,55.26,0,0.0,4.09,0
+Bhargavi Shukla,46458929,1,5,#12 Fielding S8,34,33,12,19,3.8,73.08,0,0.0,5.8,1
+Rekha Shanbag,333702,2,9,#31 Fielding S6,37,33,31,17,2.43,58.62,0,0.0,8.0,0
+Vidya Nair,36178884,2,10,#29 Bowling S8,40,29,52,14,1.56,50.0,0,0.0,3.9,0
+Vasant Mhapankar,326823,3,12,#13 Bowling S5,31,13,37,13,4.33,130.0,3,44.0,11.0,2
 Varun Kaushik,9425725,1,4,#46 Batting S8,46,49,53,9,9.0,81.82,0,0.0,13.14,0
-Kiran Bhandary,326722,2,11,#4 Bowling S7,47,4,20,1,1.0,50.0,6,17.33,9.45,0
-Rishabh Shukla,27205266,2,8,#9 Bowling S7,48,9,35,3,3.0,75.0,3,20.67,7.75,0
-Archana Kale,46458855,1,4,#8 Fielding S8,52,22,8,5,1.25,38.46,1,46.0,9.86,0
-Rishabh Shukla,1524269,1,6,#4 Bowling S8,53,4,35,3,3.0,75.0,3,16.0,8.0,0
-Shauryan Sawant,36225459,1,4,#16 Bowling S7,53,16,40,1,0.5,33.33,1,14.0,3.5,0
-Suhas Chindarkar,36225458,1,4,#19 Bowling S7,55,19,43,0,0.0,0.0,1,32.0,8.0,0
-KIRAN BHANDARY,46456329,1,4,#22 Fielding S8,57,51,22,1,1.0,100.0,0,0.0,14.0,0
+Astha Shukla,36226975,1,4,#9 Fielding S7,46,36,9,8,2.67,42.11,0,0.0,4.75,0
+Suhas Chindarkar,326810|17841895|36225458,4,19,Suhas Chindarkar took 8 wickets in 19 matches,,,,7,3.5,50.0,8,17.0,7.56,6
+Rishabh Shukla,1524269|17865996|27205266,3,18,Rishabh Shukla took 8 wickets in 18 matches,,,,6,2.0,66.67,8,16.88,7.5,2
+Jit Malandkar,15637483,1,6,#5 Bowling S6,41,5,18,5,5.0,125.0,4,13.5,9.0,0
+Irvinder Singh,17825554,2,8,#13 Fielding S5,34,14,13,5,2.5,71.43,3,25.67,9.62,0
+Kiran Bhandary,326722|46456329,3,15,Kiran Bhandary took 6 wickets in 15 matches,,,,2,1.0,66.67,6,26.67,10.67,0
 SHUBH AGRAWAL,46456364,1,7,#2 Bowling S8,59,2,38,0,0.0,0.0,6,10.83,9.29,0
+Anish Sawalka,NEW-ANISHSAWALKA,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Chinmaya Dakua,NEW-CHINMAYADAKUA,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Harshal Sawant,NEW-HARSHALSAWANT,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Ishani Nair,NEW-ISHANINAIR,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Janhavi Nair,NEW-JANHAVINAIR,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Krutika,NEW-KRUTIKA,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Kshavnik Lad,NEW-KSHAVNIKLAD,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Lalit Sharma,NEW-LALITSHARMA,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Mihir Bhandari,NEW-MIHIRBHANDARI,0,15,#1 Batting S5,1,8,1,322,35.78,137.61,6,25.5,10.2,0
+Naveen Paswan,NEW-NAVEENPASWAN,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Nitin Rahate,NEW-NITINRAHATE,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Niyandh Pai,NEW-NIYANDHPAI,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Paras Vetkar,NEW-PARASVETKAR,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Rases Changoiwala,NEW-RASESCHANGOIWALA,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Rutvi Shah,NEW-RUTVISHAH,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Sandeep Barje,NEW-SANDEEPBARJE,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Sara Ghone,NEW-SARAGHONE,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
+Shrey Parikh,NEW-SHREYPARIKH,0,0,Debutant,,,,0,0.0,0.0,0,0.0,0.0,0
