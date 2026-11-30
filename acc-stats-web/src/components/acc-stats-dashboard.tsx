@@ -279,12 +279,12 @@ function PlayerDialog({ player, onClose }: { player: Player; onClose: () => void
       <div style={{background:"#fdf1e3",padding:10,borderRadius:8,border:"1px solid var(--gd-line)",marginBottom:10,fontSize:12,color:"#7a4a00",fontWeight:600,textAlign:"center"}}>
         {player.best_bat_season && player.best_bowl_season && player.best_bat_rank != null && player.best_bowl_rank != null ? (
           player.best_bat_rank < player.best_bowl_rank 
-            ? player.player_name+" was the top batter in S"+player.best_bat_season+" (#"+player.best_bat_rank+", "+player.best_bat_runs+" runs)"
-            : player.player_name+" was the top bowler in S"+player.best_bowl_season+" (#"+player.best_bowl_rank+", "+player.best_bowl_wickets+" wickets)"
+            ? player.player_name+" was #"+player.best_bat_rank+" batter in S"+player.best_bat_season+" ("+player.best_bat_runs+" runs)"
+            : player.player_name+" was #"+player.best_bowl_rank+" bowler in S"+player.best_bowl_season+" ("+player.best_bowl_wickets+" wickets)"
         ) : player.best_bat_season && player.best_bat_rank != null ? (
-          player.player_name+" was the top batter in S"+player.best_bat_season+" (#"+player.best_bat_rank+", "+player.best_bat_runs+" runs)"
+          player.player_name+" was #"+player.best_bat_rank+" batter in S"+player.best_bat_season+" ("+player.best_bat_runs+" runs)"
         ) : player.best_bowl_season && player.best_bowl_rank != null ? (
-          player.player_name+" was the top bowler in S"+player.best_bowl_season+" (#"+player.best_bowl_rank+", "+player.best_bowl_wickets+" wickets)"
+          player.player_name+" was #"+player.best_bowl_rank+" bowler in S"+player.best_bowl_season+" ("+player.best_bowl_wickets+" wickets)"
         ) : "No season rank available"
         }</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10,marginBottom:8}}>
@@ -627,18 +627,18 @@ export default function AccStatsDashboard() {
   const batAvg = totals.inns ? (totals.runs/totals.inns) : 0;
   const bowlAvg = totals.wickets ? (totals.runsConceded/totals.wickets) : 0;
   const econRate = totals.ballsBowled ? (totals.runsConceded/(totals.ballsBowled/6)) : 0;
-    // Headline line: standout player based on best season stats
+    // Headline line: player's best season rank
   const headlineLine = (() => {
     const bestBat = [...filtered].filter(p=>p.best_bat_rank != null && p.best_bat_rank > 0).sort((a,b)=>(a.best_bat_rank||0)-(b.best_bat_rank||0))[0];
     const bestWkt = [...filtered].filter(p=>p.best_bowl_rank != null && p.best_bowl_rank > 0).sort((a,b)=>(a.best_bowl_rank||0)-(b.best_bowl_rank||0))[0];
     if (bestBat && bestWkt) {
       if ((bestBat.best_bat_rank||0) <= (bestWkt.best_bowl_rank||0)) {
-        return bestBat.player_name+' was the top batter in S'+bestBat.best_bat_season+' (#'+bestBat.best_bat_rank+', '+bestBat.best_bat_runs+' runs)';
+        return bestBat.player_name+' was #'+bestBat.best_bat_rank+' batter in S'+bestBat.best_bat_season+' ('+bestBat.best_bat_runs+' runs)';
       }
-      return bestWkt.player_name+' was the top wicket-taker in S'+bestWkt.best_bowl_season+' (#'+bestWkt.best_bowl_rank+', '+bestWkt.best_bowl_wickets+' wickets)';
+      return bestWkt.player_name+' was #'+bestWkt.best_bowl_rank+' bowler in S'+bestWkt.best_bowl_season+' ('+bestWkt.best_bowl_wickets+' wickets)';
     }
-    if (bestBat) return bestBat.player_name+' was the top batter in S'+bestBat.best_bat_season+' (#'+bestBat.best_bat_rank+', '+bestBat.best_bat_runs+' runs)';
-    if (bestWkt) return bestWkt.player_name+' was the top wicket-taker in S'+bestWkt.best_bowl_season+' (#'+bestWkt.best_bowl_rank+', '+bestWkt.best_bowl_wickets+' wickets)';
+    if (bestBat) return bestBat.player_name+' was #'+bestBat.best_bat_rank+' batter in S'+bestBat.best_bat_season+' ('+bestBat.best_bat_runs+' runs)';
+    if (bestWkt) return bestWkt.player_name+' was #'+bestWkt.best_bowl_rank+' bowler in S'+bestWkt.best_bowl_season+' ('+bestWkt.best_bowl_wickets+' wickets)';
     return '';
   })();
 
