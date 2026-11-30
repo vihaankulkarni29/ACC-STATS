@@ -627,18 +627,18 @@ export default function AccStatsDashboard() {
   const batAvg = totals.inns ? (totals.runs/totals.inns) : 0;
   const bowlAvg = totals.wickets ? (totals.runsConceded/totals.wickets) : 0;
   const econRate = totals.ballsBowled ? (totals.runsConceded/(totals.ballsBowled/6)) : 0;
-    // Headline line: standout player based on stats
+    // Headline line: standout player based on best season stats
   const headlineLine = (() => {
-    const topBat = [...filtered].sort((a,b)=>b.runs-a.runs)[0];
-    const topWkt = [...filtered].filter(p=>p.wickets>0).sort((a,b)=>b.wickets-a.wickets)[0];
-    if (topBat && topWkt) {
-      if (topBat.runs >= topWkt.wickets * 20) {
-        const extra = topBat.bowl_wickets > 0 ? '+'+topBat.bowl_wickets+' wickets' : 'batting only';
-        return topBat.player_name+' was the top run-scorer with '+topBat.runs+' runs ('+extra+')';
+    const bestBat = [...filtered].filter(p=>p.best_bat_rank != null && p.best_bat_rank > 0).sort((a,b)=>(a.best_bat_rank||0)-(b.best_bat_rank||0))[0];
+    const bestWkt = [...filtered].filter(p=>p.best_bowl_rank != null && p.best_bowl_rank > 0).sort((a,b)=>(a.best_bowl_rank||0)-(b.best_bowl_rank||0))[0];
+    if (bestBat && bestWkt) {
+      if ((bestBat.best_bat_rank||0) <= (bestWkt.best_bowl_rank||0)) {
+        return bestBat.player_name+' was the top batter in S'+bestBat.best_bat_season+' (#'+bestBat.best_bat_rank+', '+bestBat.best_bat_runs+' runs)';
       }
-      return topWkt.player_name+' was the top wicket-taker with '+topWkt.wickets+' wickets ('+topWkt.runs+' runs)';
+      return bestWkt.player_name+' was the top wicket-taker in S'+bestWkt.best_bowl_season+' (#'+bestWkt.best_bowl_rank+', '+bestWkt.best_bowl_wickets+' wickets)';
     }
-    if (topBat) return topBat.player_name+' led with '+topBat.runs+' runs';
+    if (bestBat) return bestBat.player_name+' was the top batter in S'+bestBat.best_bat_season+' (#'+bestBat.best_bat_rank+', '+bestBat.best_bat_runs+' runs)';
+    if (bestWkt) return bestWkt.player_name+' was the top wicket-taker in S'+bestWkt.best_bowl_season+' (#'+bestWkt.best_bowl_rank+', '+bestWkt.best_bowl_wickets+' wickets)';
     return '';
   })();
 
