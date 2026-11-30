@@ -276,6 +276,17 @@ function PlayerDialog({ player, onClose }: { player: Player; onClose: () => void
       <div style={{marginBottom:12,paddingBottom:8,borderBottom:"1px solid var(--gd-line)"}}>
         <span style={{fontSize:13,color:"var(--gd-muted)",fontWeight:600,display:"block",marginBottom:4}}>{player.headline_stat || "No season rank"}</span>
       </div>
+      <div style={{background:"#fdf1e3",padding:10,borderRadius:8,border:"1px solid var(--gd-line)",marginBottom:10,fontSize:12,color:"#7a4a00",fontWeight:600,textAlign:"center"}}>
+        {player.best_bat_season && player.best_bowl_season && player.best_bat_rank != null && player.best_bowl_rank != null ? (
+          player.best_bat_rank < player.best_bowl_rank 
+            ? player.player_name+" was the top batter in S"+player.best_bat_season+" (#"+player.best_bat_rank+", "+player.best_bat_runs+" runs)"
+            : player.player_name+" was the top bowler in S"+player.best_bowl_season+" (#"+player.best_bowl_rank+", "+player.best_bowl_wickets+" wickets)"
+        ) : player.best_bat_season && player.best_bat_rank != null ? (
+          player.player_name+" was the top batter in S"+player.best_bat_season+" (#"+player.best_bat_rank+", "+player.best_bat_runs+" runs)"
+        ) : player.best_bowl_season && player.best_bowl_rank != null ? (
+          player.player_name+" was the top bowler in S"+player.best_bowl_season+" (#"+player.best_bowl_rank+", "+player.best_bowl_wickets+" wickets)"
+        ) : "No season rank available"
+        }</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:10,marginBottom:8}}>
         <div style={{padding:8,background:"var(--gd-inner)",borderRadius:6,border:"1px solid var(--gd-line)"}}>
           <dt style={{fontSize:10,color:"var(--gd-muted)",marginBottom:2,textTransform:"uppercase"}}>Runs</dt>
@@ -657,7 +668,6 @@ export default function AccStatsDashboard() {
             <header className="gd-view-head">
               <div><h1>{current.label}</h1><p>{current.description}</p></div>
               <div className="gd-view-actions">
-                <label className="gd-filter"><Filter aria-hidden="true" /><select aria-label="Team filter" value={team} onChange={e=>setTeam(e.target.value)}>{teams.map(t=><option key={t}>{t}</option>)}</select></label>
                 <label className="gd-filter"><Filter aria-hidden="true" /><select aria-label="Season filter" value={season} onChange={e=>setSeason(e.target.value as "All seasons"|"5"|"6"|"7"|"8")}>{seasons.map(s=><option key={s} value={s}>{s==="All seasons"?s:`Season ${s}`}</option>)}</select></label>
                 {scoped && <button type="button" className="gd-secondary" onClick={()=>{setTeam("All teams");setSeason("All seasons");setQuery("");}}>Clear filters</button>}
               </div>
@@ -677,7 +687,7 @@ export default function AccStatsDashboard() {
                   <Metric title="Bowl Avg" icon={<Target/>} value={bowlAvg} format={fmt2} />
                   <Metric title="Economy" icon={<Flame/>} value={econRate} format={fmt2} />
                 </div>
-                <div style={{marginTop:10,paddingTop:10,borderTop:"1px solid var(--gd-line)",fontSize:12,color:"var(--gd-muted)",textAlign:"center"}}>{headlineLine}</div>
+                <div style={{marginTop:14,padding:12,background:"#fdf1e3",borderRadius:8,border:"1px solid var(--gd-line)",fontSize:13,fontWeight:700,color:"#7a4a00",textAlign:"center"}}>{headlineLine}</div>
                 <div className="gd-analytics-grid">
                   {query.trim() === '' && (
                     <Panel title="Season totals" subtitle={scoped ? "Runs/wickets for current filters" : "Runs and wickets by season (all matches)"}>
