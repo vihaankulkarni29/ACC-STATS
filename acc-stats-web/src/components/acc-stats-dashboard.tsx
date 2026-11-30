@@ -549,7 +549,7 @@ export default function AccStatsDashboard() {
   }, [season, seasonScoped, team, teamScoped]);
 
   const batRows = useMemo(() => [...filtered].filter(p=>p.matches_played>0).sort((a,b)=> {
-    const dir = sortBat === "batting_average" || sortBat === "economy" || sortBat === "bowling_average" ? 1 : -1;
+    const dir = sortBat === "economy" || sortBat === "bowling_average" ? 1 : -1;
     const av = Number(a[sortBat]||0), bv = Number(b[sortBat]||0);
     return dir === -1 ? bv-av : av-bv;
   }).slice(0,15), [filtered, sortBat]);
