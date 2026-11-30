@@ -228,8 +228,8 @@ function useReducedMotion() {
 gsap.registerPlugin(useGSAP);
 
 function Panel({ title, subtitle, action, className = "", children }: { title: string; subtitle?: string; action?: ReactNode; className?: string; children: ReactNode; }) {
-  return <section className={`gd-panel ${className}`} data-gd-enter>
-    <header className="gd-panel-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</header>
+  return <section className={`gd-panel ${className}`} data-gd-enter role="region" aria-labelledby={`panel-${title.replace(/\s+/g,'-').toLowerCase()}`}>
+    <header className="gd-panel-head"><div><h2 id={`panel-${title.replace(/\s+/g,'-').toLowerCase()}`}>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</header>
     {children}
   </section>;
 }
@@ -245,10 +245,10 @@ function Metric({ title, icon, value, format = fmt, detail, tone }: { title: str
 
 function BarList({ items, valueKey, labelKey, max, tone = "teal" }: { items: Player[]; valueKey: keyof Player; labelKey?: "player_name"; max?: number; tone?: "teal"|"coral"|"ink"|"ochre"; }) {
   const m = max ?? Math.max(1, ...items.map(i => Number(i[valueKey]) || 0));
-  return <div style={{display:"grid",gap:8}}>
+  return <div style={{display:"grid",gap:8}} role="list" aria-label={`${valueKey} leaderboard`}>
     {items.map((p, i) => {
       const v = Number(p[valueKey]) || 0;
-      return <div key={p.acc_cumulative_id} style={{display:"grid",gridTemplateColumns:"28px minmax(0,1fr) 56px",gap:8,alignItems:"center"}}>
+      return <div key={p.acc_cumulative_id} role="listitem" aria-label={`${p.player_name}: ${fmt(v)} ${valueKey}, rank ${i+1} of ${items.length}`} style={{display:"grid",gridTemplateColumns:"28px minmax(0,1fr) 56px",gap:8,alignItems:"center"}}>
         <span style={{fontSize:10,color:"var(--gd-muted)",fontWeight:800}}>{i+1}</span>
         <div style={{minWidth:0}}>
           <div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:11,fontWeight:750}}><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.player_name}</span></div>
@@ -645,6 +645,7 @@ export default function AccStatsDashboard() {
 
 
   return <div className="gd-app" data-theme={theme} ref={root} style={{ "--gd-panel-frost":"14px" } as CSSProperties}>
+    <a href="#main-content" className="gd-skip-link">Skip to main content</a>
     <style>{dashboardStyles}</style>
     <img className="gd-background" src={BG} alt="" aria-hidden="true" fetchPriority="high" />
     <div className="gd-surround">
@@ -663,7 +664,7 @@ export default function AccStatsDashboard() {
 
       <div className="gd-stage-wrap">
         <DockSide active={active} select={selectView} />
-        <main className="gd-stage">
+        <main className="gd-stage" id="main-content">
           <div className="gd-stage-scroll" ref={scrollArea}>
             <header className="gd-view-head">
               <div><h1>{current.label}</h1><p>{current.description}</p></div>
@@ -743,7 +744,7 @@ export default function AccStatsDashboard() {
                   </select></label>
                 }>
                   <div className="gd-table-scroll"><table>
-                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th><th>4s</th><th>6s</th><th>Best Season</th></tr></thead>
+                    <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Teams</th><th scope="col">Mat</th><th scope="col">Runs</th><th scope="col">HS</th><th scope="col">Avg</th><th scope="col">SR</th><th scope="col">4s</th><th scope="col">6s</th><th scope="col">Best Season</th></tr></thead>
                     <tbody>{batRows.map((p,i)=><tr key={p.acc_cumulative_id} onClick={()=>setSelected(p)} style={{cursor:"pointer"}}>
                       <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.runs}</td><td>{p.highest_score}</td><td>{fmt2(p.batting_average)}</td><td>{fmt2(p.batting_strike_rate)}</td><td>{p.fours}</td><td>{p.sixes}</td><td style={{fontSize:11,color:"var(--gd-muted)",fontWeight:600}}>{p.best_bat_season ? `S${p.best_bat_season}: ${p.best_bat_runs}r (#${p.best_bat_rank})` : "-"}</td>
                     </tr>)}</tbody>
@@ -764,7 +765,7 @@ export default function AccStatsDashboard() {
                   </select></label>
                 }>
                   <div className="gd-table-scroll"><table>
-                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Ov</th><th>Wkts</th><th>BBI</th><th>Avg</th><th>Econ</th><th>Dots</th><th>Best Season</th></tr></thead>
+                    <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Teams</th><th scope="col">Mat</th><th scope="col">Ov</th><th scope="col">Wkts</th><th scope="col">BBI</th><th scope="col">Avg</th><th scope="col">Econ</th><th scope="col">Dots</th><th scope="col">Best Season</th></tr></thead>
                     <tbody>{bowlRows.map((p,i)=><tr key={p.acc_cumulative_id} onClick={()=>setSelected(p)} style={{cursor:"pointer"}}>
                       <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.overs_bowled}</td><td>{p.wickets}</td><td>{p.best_bowling||"-"}</td><td>{p.wickets?fmt2(p.bowling_average):"-"}</td><td>{fmt2(p.economy)}</td><td>{p.dots}</td><td style={{fontSize:11,color:"var(--gd-muted)",fontWeight:600}}>{p.best_bowl_season ? `S${p.best_bowl_season}: ${p.best_bowl_wickets}w (#${p.best_bowl_rank})` : "-"}</td>
                     </tr>)}</tbody>
@@ -777,7 +778,7 @@ export default function AccStatsDashboard() {
                   <div className="gd-table-scroll"><table>
                     <thead><tr>{[
                       ["player_name","Player"],["headline_stat","Headline"],["batting_rank","Bat#"],["bowling_rank","Bowl#"],["fielding_rank","Fld#"],["teams_all","Teams"],["matches_played","Mat"],["runs","Runs"],["highest_score","HS"],["batting_average","Avg"],["batting_strike_rate","SR"],["wickets","Wkts"],["best_bowling","BBI"],["economy","Econ"],["fielding_dismissals","Fld"]
-                    ].map(([k,l])=><th key={k}><button type="button" style={{all:"unset",cursor:"pointer",fontWeight:800}} onClick={()=>setPlayerSort(s=>s.key===k?{key:k,dir:s.dir==="desc"?"asc":"desc"}:{key:k,dir:(["player_name","teams_all","highest_score","best_bowling","batting_rank","bowling_rank","fielding_rank","economy","bowling_average"].includes(k)?"asc":"desc")})}>{l}{playerSort.key===k?(playerSort.dir==="desc"?" ↓":" ↑"):""}</button></th>)}</tr></thead>
+                    ].map(([k,l])=><th key={k} scope="col"><button type="button" style={{all:"unset",cursor:"pointer",fontWeight:800}} onClick={()=>setPlayerSort(s=>s.key===k?{key:k,dir:s.dir==="desc"?"asc":"desc"}:{key:k,dir:(["player_name","teams_all","highest_score","best_bowling","batting_rank","bowling_rank","fielding_rank","economy","bowling_average"].includes(k)?"asc":"desc")})}>{l}{playerSort.key===k?(playerSort.dir==="desc"?" ↓":" ↑"):""}</button></th>)}</tr></thead>
                     <tbody>{playerRows.map(p=><tr key={p.acc_cumulative_id} onClick={()=>setSelected(p)} style={{cursor:"pointer"}}>
                       <td>{p.player_name}</td><td style={{fontSize:11,color:"var(--gd-muted)",fontWeight:600}}>{p.headline_stat || "-"}</td><td>#{p.batting_rank}</td><td>#{p.bowling_rank}</td><td>#{p.fielding_rank}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.runs}</td><td>{p.highest_score}</td><td>{fmt2(p.batting_average)}</td><td>{fmt2(p.batting_strike_rate)}</td><td>{p.wickets}</td><td>{p.best_bowling||"-"}</td><td>{fmt2(p.economy)}</td><td>{p.fielding_dismissals}</td>
                     </tr>)}</tbody>
@@ -916,6 +917,8 @@ const dashboardStyles = `
 .gd-app a{ color:inherit; text-decoration:none; } .gd-app button{ cursor:pointer; }
 .gd-app :where(h1,h2,h3,p,figure){ margin:0; } .gd-app svg{ flex:none; }
 .gd-sr{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.gd-skip-link{ position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin-inline-start:-10000px; }
+.gd-skip-link:focus-visible{ position:fixed; inline-size:auto; block-size:auto; overflow:visible; clip-path:none; white-space:normal; margin-inline-start:0; top:12px; inline-start:12px; padding:10px 16px; background:#000; color:#fff; z-index:10000; border-radius:6px; font-size:14px; font-weight:700; text-decoration:none; }
 .gd-background,.gd-app::before{ position:fixed; z-index:-2; inset:0; inline-size:100%; block-size:100%; pointer-events:none; }
 .gd-background{ object-fit:cover; object-position:center 40%; filter:sepia(.18) saturate(.72) brightness(.72); }
 .gd-app::before{ content:""; z-index:-1; background:linear-gradient(116deg,rgb(73 48 37 / 35%),transparent 43%,rgb(162 101 63 / 24%) 76%,transparent 100%),linear-gradient(0deg,rgb(53 33 25 / 34%),transparent 58%); }
