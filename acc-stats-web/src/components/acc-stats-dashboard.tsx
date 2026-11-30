@@ -548,13 +548,13 @@ export default function AccStatsDashboard() {
     });
   }, [season, seasonScoped, team, teamScoped]);
 
-  const batRows = useMemo(() => [...filtered].sort((a,b)=> {
+  const batRows = useMemo(() => [...filtered].filter(p=>p.matches_played>0).sort((a,b)=> {
     const dir = sortBat === "batting_average" || sortBat === "economy" || sortBat === "bowling_average" ? 1 : -1;
     const av = Number(a[sortBat]||0), bv = Number(b[sortBat]||0);
     return dir === -1 ? bv-av : av-bv;
   }).slice(0,15), [filtered, sortBat]);
 
-  const bowlRows = useMemo(() => [...filtered].filter(p=>p.bowl_innings>0).sort((a,b)=> {
+  const bowlRows = useMemo(() => [...filtered].filter(p=>p.matches_played>0 && p.bowl_innings>0).sort((a,b)=> {
     const dir = sortBowl === "economy" || sortBowl === "bowling_average" ? 1 : -1;
     const av = Number(a[sortBowl]||0), bv = Number(b[sortBowl]||0);
     if (av===0 && bv===0) return 0;
