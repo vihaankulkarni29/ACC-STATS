@@ -743,9 +743,9 @@ export default function AccStatsDashboard() {
                   </select></label>
                 }>
                   <div className="gd-table-scroll"><table>
-                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th><th>4s</th><th>6s</th></tr></thead>
+                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th><th>4s</th><th>6s</th><th>Best Season</th></tr></thead>
                     <tbody>{batRows.map((p,i)=><tr key={p.acc_cumulative_id} onClick={()=>setSelected(p)} style={{cursor:"pointer"}}>
-                      <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.runs}</td><td>{p.highest_score}</td><td>{fmt2(p.batting_average)}</td><td>{fmt2(p.batting_strike_rate)}</td><td>{p.fours}</td><td>{p.sixes}</td>
+                      <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.runs}</td><td>{p.highest_score}</td><td>{fmt2(p.batting_average)}</td><td>{fmt2(p.batting_strike_rate)}</td><td>{p.fours}</td><td>{p.sixes}</td><td style={{fontSize:11,color:"var(--gd-muted)",fontWeight:600}}>{p.best_bat_season ? `S${p.best_bat_season}: ${p.best_bat_runs}r (#${p.best_bat_rank})` : "-"}</td>
                     </tr>)}</tbody>
                   </table></div>
                 </Panel>
@@ -764,9 +764,9 @@ export default function AccStatsDashboard() {
                   </select></label>
                 }>
                   <div className="gd-table-scroll"><table>
-                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Ov</th><th>Wkts</th><th>BBI</th><th>Avg</th><th>Econ</th><th>Dots</th></tr></thead>
+                    <thead><tr><th>#</th><th>Player</th><th>Teams</th><th>Mat</th><th>Ov</th><th>Wkts</th><th>BBI</th><th>Avg</th><th>Econ</th><th>Dots</th><th>Best Season</th></tr></thead>
                     <tbody>{bowlRows.map((p,i)=><tr key={p.acc_cumulative_id} onClick={()=>setSelected(p)} style={{cursor:"pointer"}}>
-                      <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.overs_bowled}</td><td>{p.wickets}</td><td>{p.best_bowling||"-"}</td><td>{p.wickets?fmt2(p.bowling_average):"-"}</td><td>{fmt2(p.economy)}</td><td>{p.dots}</td>
+                      <td>{i+1}</td><td>{p.player_name}</td><td>{p.teams_all.replaceAll("|",", ")}</td><td>{p.matches_played}</td><td>{p.overs_bowled}</td><td>{p.wickets}</td><td>{p.best_bowling||"-"}</td><td>{p.wickets?fmt2(p.bowling_average):"-"}</td><td>{fmt2(p.economy)}</td><td>{p.dots}</td><td style={{fontSize:11,color:"var(--gd-muted)",fontWeight:600}}>{p.best_bowl_season ? `S${p.best_bowl_season}: ${p.best_bowl_wickets}w (#${p.best_bowl_rank})` : "-"}</td>
                     </tr>)}</tbody>
                   </table></div>
                 </Panel>
