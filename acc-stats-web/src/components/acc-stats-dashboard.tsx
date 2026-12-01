@@ -684,7 +684,7 @@ export default function AccStatsDashboard() {
             </div>}
             <div className="gd-content" ref={content} key={view}>
               {view==="overview" && <div className="gd-analytics">
-                <div className="gd-metric-grid" style={{gridTemplateColumns:"repeat(6,minmax(0,1fr))"}}>
+                <div className="gd-metric-grid gd-metric-grid--overview">
                   <Metric title="Runs" icon={<Trophy/>} value={totals.runs} detail={`${fmt(totals.fours)} 4s · ${fmt(totals.sixes)} 6s`} />
                   <Metric title="Wickets" icon={<Target/>} value={totals.wickets} detail={`econ ${fmt2(bowlEcon)}`} />
                   <Metric title="Bat SR" icon={<Flame/>} value={battingSR} format={fmt2} detail={`${fmt(totals.inns)} inns`} />
@@ -951,7 +951,7 @@ const dashboardStyles = `
 .gd-primary,.gd-secondary{ display:inline-flex; justify-content:center; align-items:center; gap:7px; min-block-size:40px; padding:7px 12px; font-size:11.5px; font-weight:790; line-height:1.2; border-radius:999px; border:1px solid transparent; }
 .gd-primary{ background:var(--gd-primary); color:var(--gd-primary-ink); } .gd-secondary{ background:var(--gd-raised); border-color:var(--gd-rim); color:var(--gd-ink); }
 .gd-content{ min-inline-size:0; }
-.gd-analytics,.gd-metric-grid,.gd-analytics-grid{ display:grid; gap:12px; } .gd-metric-grid{ grid-template-columns:repeat(5,minmax(0,1fr)); } .gd-analytics-grid{ grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); }
+.gd-analytics,.gd-metric-grid,.gd-analytics-grid{ display:grid; gap:12px; } .gd-metric-grid{ grid-template-columns:repeat(5,minmax(0,1fr)); } .gd-metric-grid--overview{ grid-template-columns:repeat(6,minmax(0,1fr)); } .gd-analytics-grid{ grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); }
 .gd-panel,.gd-metric{ min-inline-size:0; border:1px solid var(--gd-rim); border-radius:20px; background:linear-gradient(144deg,var(--gd-card-light),transparent 66%),var(--gd-card); box-shadow:inset 0 1px 1px var(--gd-edge-light),inset 0 -1px 1px var(--gd-edge-shade),0 6px 18px rgb(var(--gd-dark-shadow) / 9%); }
 .gd-panel{ padding:15px 16px; } .gd-panel-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:7px 12px; margin-block-end:12px; }
 .gd-panel-head h2{ font-size:14px; font-weight:810; letter-spacing:-.024em; } .gd-panel-head p{ font-size:11px; color:var(--gd-muted); margin-block-start:3px; }
