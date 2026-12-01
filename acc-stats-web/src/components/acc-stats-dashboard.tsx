@@ -690,15 +690,15 @@ export default function AccStatsDashboard() {
 
       {showSuggestions && suggestionPlayers.length > 0 && (
         <div className="gd-autocomplete" style={{position:"fixed", top:"64px", left:0, right:0, zIndex:10000, background:"var(--gd-surface)", border:"1px solid var(--gd-line)", borderRadius:8, boxShadow:"0 4px 16px rgb(0,0,0,0.3)"}}>
-          {suggestionPlayers.map(p => (
-            <div key={p.acc_cumulative_id} onClick={()=>{setQuery(p.player_name); setShowSuggestions(false);}} onMouseEnter={()=>setShowSuggestions(true)} style={{padding:"8px 12px", cursor:"pointer", fontSize:12, borderBottom:"1px solid var(--gd-line)", display:"flex", alignItems:"center", gap:8}}>
+          {suggestionPlayers.map((p, i) => (
+            <div key={p.acc_cumulative_id} onClick={()=>{setQuery(p.player_name); setShowSuggestions(false);}} onMouseEnter={()=>setShowSuggestions(true)} style={{padding:"6px 10px", cursor:"pointer", fontSize:11, borderBottom:i<suggestionPlayers.length-1?"1px solid var(--gd-line)":"none", display:"flex", alignItems:"center", gap:6}}>
               <span style={{fontWeight:700}}>{p.player_name}</span>
               <span style={{flex:1}} />
-              <span style={{fontSize:10, color:"var(--gd-muted)"}}>{p.teams_all.replaceAll("|", ", ") || "—"}</span>
+              <span style={{fontSize:9, color:"var(--gd-muted)"}}>{p.teams_all.replaceAll("|", ", ") || "—"}</span>
             </div>
           ))}
           {suggestionPlayers.length === 0 && (
-            <div style={{padding:"8px 12px", fontSize:11, color:"var(--gd-muted)"}}>No matching players</div>
+            <div style={{padding:"6px 10px", fontSize:11, color:"var(--gd-muted)"}}>No matching players</div>
           )}
         </div>
       )}
