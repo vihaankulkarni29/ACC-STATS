@@ -1000,7 +1000,7 @@ const dashboardStyles = `
 .gd-work-facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .gd-work-facts div{ border:1px solid var(--gd-line); border-radius:9px; padding:8px; }
 .gd-work-facts dt{ font-size:11px; color:var(--gd-muted); } .gd-work-facts dd{ margin:4px 0 0; font-weight:790; font-size:12px; }
-@media (max-width:1060px){ .gd-surround{ inline-size:calc(100% - 74px); } .gd-stage-scroll{ padding-inline:29px; } .gd-analytics-grid{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:1060px){ .gd-surround{ inline-size:calc(100% - 74px); } .gd-stage-scroll{ padding-inline:29px; } .gd-analytics-grid{ grid-template-columns:minmax(0,1fr); } .gd-metric-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:760px){
   .gd-surround{ padding-top:11px; padding-bottom:calc(73px + env(safe-area-inset-bottom)); inline-size:calc(100% - 24px); }
   .gd-top{ grid-template-columns:minmax(0,1fr) auto; padding:7px 9px; gap:6px 12px; border-radius:21px; }
@@ -1011,6 +1011,19 @@ const dashboardStyles = `
   .gd-dock-bottom{ position:fixed; inset:auto 11px calc(9px + env(safe-area-inset-bottom)); translate:none; justify-content:space-between; }
   .gd-dock-bottom a{ flex:1; flex-direction:column; gap:2px; padding:3px 5px; min-block-size:47px; line-height:1.2; font-size:9.5px; }
   .gd-dock-bottom .gd-dock-text{ display:none; } .gd-dock-bottom .gd-dock-short{ display:inline; }
+  .gd-table-scroll th,.gd-table-scroll td{ font-size:10px; padding:7px 8px; white-space:normal; }
+  .gd-table-scroll td:first-child{ white-space:nowrap; }
+  .gd-dialog{ inline-size:calc(100% - 24px); max-inline-size:calc(100% - 24px); margin-inline:auto; }
+  .gd-dialog-inner{ padding:14px; }
+  .gd-work-facts{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gd-view-head h1{ font-size:24px; }
+}
+@media (max-width:480px){
+  .gd-surround{ inline-size:calc(100% - 20px); padding-inline:0; }
+  .gd-metric-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gd-table-scroll{ overflow-x:auto; }
+  .gd-table-scroll th,.gd-table-scroll td{ white-space:nowrap; font-size:9px; padding:6px 6px; }
+  .gd-dialog-inner h2{ font-size:20px; }
 }
 @media (prefers-reduced-motion: reduce){ .gd-app *, .gd-app *::before, .gd-app *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 `;
