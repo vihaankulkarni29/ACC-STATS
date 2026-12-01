@@ -407,6 +407,7 @@ export default function AccStatsDashboard() {
   const [active, setActive] = useState<View>(initView);
   const [theme, setTheme] = useState<"light"|"dark">("light");
   const [query, setQuery] = useState(init.get("q") || "");
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [team, setTeam] = useState(init.get("team") || "All teams");
   const [season, setSeason] = useState(pick(init.get("season"), ["All seasons","5","6","7","8"] as const, "All seasons"));
   const [selected, setSelected] = useState<Player | null>(null);
@@ -427,6 +428,15 @@ export default function AccStatsDashboard() {
 
   const teams = useMemo(() => ["All teams", ...Array.from(new Set(PLAYERS.flatMap(p=>p.teams_all.split("|").map(s=>s.trim()).filter(Boolean)))).sort()], []);
   const seasons = ["All seasons","5","6","7","8"];
+
+  const suggestionPlayers = useMemo(() => {
+    if (!query.trim()) return [];
+    const q = query.trim().toLowerCase();
+    return PLAYERS.filter(p => 
+      p.player_name.toLowerCase().includes(q) || 
+      p.acc_cumulative_id.toLowerCase().includes(q)
+    ).slice(0, 8);
+  }, [query]);
 
   const seasonScoped = season !== "All seasons";
   const teamScoped = team !== "All teams";
@@ -655,10 +665,24 @@ export default function AccStatsDashboard() {
     <div className="gd-surround">
       <header className="gd-top">
         <div className="gd-brand"><span className="gd-logo" aria-hidden="true"><Trophy size={20}/></span><div><strong>ACC STATS</strong><small>Seasons 5â€“8 cumulative</small></div></div>
-        <label className="gd-ask" style={{cursor:"text"}}>
+        <label className="gd-ask" style={{cursor:"text", position:"relative"}}>
           <span className="gd-orb" aria-hidden="true" />
-          <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search players, teams, IDs..." aria-label="Search players" style={{flex:1,minWidth:0,border:0,background:"transparent",outline:"none",fontSize:12,fontWeight:750}} />
+          <input value={query} onChange={e=>{setQuery(e.target.value); setShowSuggestions(true)}} onBlur={()=>setTimeout(()=>setShowSuggestions(false), 150)} onFocus={()=>setShowSuggestions(true)} placeholder="Search players, teams, IDs..." aria-label="Search players" style={{flex:1,minWidth:0,border:0,background:"transparent",outline:"none",fontSize:12,fontWeight:750}} />
           <Search aria-hidden="true" className="gd-ask-search" />
+          {showSuggestions && suggestionPlayers.length > 0 && (
+            <div className="gd-autocomplete" style={{position:"absolute", top:"100%", left:0, right:0, zIndex:50, background:"var(--gd-surface)", border:"1px solid var(--gd-line)", borderRadius:8, boxShadow:"0 4px 12px rgb(0,0,0,0.3)"}}>
+              {suggestionPlayers.map(p => (
+                <div key={p.acc_cumulative_id} onClick={()=>{setQuery(p.player_name); setShowSuggestions(false);}} onMouseEnter={()=>setShowSuggestions(true)} style={{padding:"8px 12px", cursor:"pointer", fontSize:12, borderBottom:"1px solid var(--gd-line)", display:"flex", alignItems:"center", gap:8}}>
+                  <span style={{fontWeight:700}}>{p.player_name}</span>
+                  <span style={{flex:1}} />
+                  <span style={{fontSize:10, color:"var(--gd-muted)"}}>{p.teams_all.replaceAll("|", ", ") || "—"}</span>
+                </div>
+              ))}
+              {suggestionPlayers.length === 0 && (
+                <div style={{padding:"8px 12px", fontSize:11, color:"var(--gd-muted)"}}>No matching players</div>
+              )}
+            </div>
+          )}
         </label>
         <div className="gd-top-actions">
           <button type="button" className="gd-icon-button" aria-label={theme==="light"?"Switch to dark theme":"Switch to light theme"} onClick={()=>setTheme(theme==="light"?"dark":"light")}>{theme==="light"?<Moon aria-hidden="true"/>:<Sun aria-hidden="true"/>}</button>
